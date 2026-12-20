@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Four-Operation Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f5f7fb;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      background:
+        radial-gradient(ellipse at 12% 12%, #e8edff 0, transparent 38%),
+        radial-gradient(ellipse at 90% 88%, #e4f6f1 0, transparent 35%),
+        #f5f7fb;
+    }
+
+    .card {
+      width: min(100%, 560px);
+      padding: 36px;
+      border: 1px solid #e8ebf2;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgb(34 47 77 / 10%);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #6373d8;
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 6vw, 2.25rem);
+      letter-spacing: -0.045em;
+    }
+
+    .intro {
+      margin: 10px 0 28px;
+      color: #6b7280;
+      line-height: 1.55;
+    }
+
+    .inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #4b5565;
+      font-size: 0.84rem;
+      font-weight: 650;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 13px 14px;
+      border: 1px solid #dfe3ec;
+      border-radius: 11px;
+      color: #172033;
+      font: inherit;
+      font-weight: 450;
+      outline: none;
+      transition: border-color 150ms, box-shadow 150ms;
+    }
+
+    input::placeholder { color: #9aa1af; }
+
+    input:focus {
+      border-color: #6878df;
+      box-shadow: 0 0 0 3px rgb(104 120 223 / 15%);
+    }
+
+    .operations {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 11px;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background-color 150ms, transform 150ms, box-shadow 150ms;
+    }
+
+    button:active { transform: translateY(1px); }
+
+    .operation-button {
+      color: #4d5ec6;
+      background: #eef0ff;
+    }
+
+    .operation-button:hover {
+      background: #e2e6ff;
+      box-shadow: 0 3px 9px rgb(73 89 195 / 10%);
+    }
+
+    #result {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      margin: 22px 0 0;
+      padding: 15px 17px;
+      border: 1px solid #e8ebf2;
+      border-radius: 12px;
+      background: #fafbff;
+      color: #29334b;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    #result[data-state="error"] {
+      border-color: #f0cdd1;
+      background: #fff7f7;
+      color: #a44854;
+    }
+
+    .examples {
+      margin-top: 27px;
+      padding-top: 21px;
+      border-top: 1px solid #edf0f5;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-weight: 750;
+    }
+
+    .examples ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: #687184;
+      font-size: 0.85rem;
+    }
+
+    .examples li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .example-result {
+      color: #29334b;
+      font-weight: 650;
+      text-align: right;
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 28px 20px; }
+      .inputs { grid-template-columns: 1fr; }
+      .operations { gap: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Quick calculations</p>
+    <h1>Four-Operation Calculator</h1>
+    <p class="intro">Enter two numbers, then choose the operation you need.</p>
+
+    <div class="inputs">
+      <label for="first-number">
+        First number
+        <input id="first-number" type="text" inputmode="decimal" placeholder="e.g. 12" autocomplete="off">
+      </label>
+      <label for="second-number">
+        Second number
+        <input id="second-number" type="text" inputmode="decimal" placeholder="e.g. 4" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="operations" aria-label="Choose an operation">
+      <button class="operation-button" type="button" data-operation="add" aria-label="Add">+</button>
+      <button class="operation-button" type="button" data-operation="subtract" aria-label="Subtract">−</button>
+      <button class="operation-button" type="button" data-operation="multiply" aria-label="Multiply">×</button>
+      <button class="operation-button" type="button" data-operation="divide" aria-label="Divide">÷</button>
+    </div>
+
+    <p id="result" role="status" aria-live="polite">Your result will appear here.</p>
+
+    <section class="examples" aria-labelledby="examples-heading">
+      <h2 id="examples-heading">Five examples to try</h2>
+      <ul>
+        <li><span>8 + 3</span><span class="example-result">11</span></li>
+        <li><span>8 − 3</span><span class="example-result">5</span></li>
+        <li><span>8 × 3</span><span class="example-result">24</span></li>
+        <li><span>8 ÷ 2</span><span class="example-result">4</span></li>
+        <li><span>abc + 3</span><span class="example-result">Enter valid numbers</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const firstInput = document.querySelector("#first-number");
+    const secondInput = document.querySelector("#second-number");
+    const result = document.querySelector("#result");
+
+    function add(first, second) {
+      return first + second;
+    }
+
+    function subtract(first, second) {
+      return first - second;
+    }
+
+    function multiply(first, second) {
+      return first * second;
+    }
+
+    function divide(first, second) {
+      return first / second;
+    }
+
+    function showResult(message, isError) {
+      result.textContent = message;
+      if (isError) {
+        result.dataset.state = "error";
+      } else {
+        delete result.dataset.state;
+      }
+    }
+
+    function calculate(operation) {
+      const firstText = firstInput.value.trim();
+      const secondText = secondInput.value.trim();
+
+      if (!firstText || !secondText) {
+        showResult("Enter both numbers to calculate.", true);
+        return;
+      }
+
+      const first = Number(firstText);
+      const second = Number(secondText);
+      if (!Number.isFinite(first) || !Number.isFinite(second)) {
+        showResult("Enter valid numbers in both fields.", true);
+        return;
+      }
+
+      if (operation === "divide" && second === 0) {
+        showResult("Cannot divide by zero. Enter a non-zero second number.", true);
+        return;
+      }
+
+      const operations = { add, subtract, multiply, divide };
+      const symbols = { add: "+", subtract: "−", multiply: "×", divide: "÷" };
+      const answer = operations[operation](first, second);
+      showResult(`${first} ${symbols[operation]} ${second} = ${answer}`, false);
+    }
+
+    document.querySelectorAll("[data-operation]").forEach((button) => {
+      button.addEventListener("click", () => calculate(button.dataset.operation));
+    });
+  </script>
+</body>
+</html>
